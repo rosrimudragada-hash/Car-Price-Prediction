@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if type == 'login' %}Login{% else %}Register{% endif %} - AutoPredict AI
+{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="glass-card auth-card">
+        <div class="auth-header">
+            <h2>{% if type == 'login' %}Welcome Back{% else %}Create Account{% endif %}</h2>
+            <p>{% if type == 'login' %}Login to predict your car's value{% else %}Join us to start predicting{% endif %}</p>
+        </div>
+
+        <form method="POST" action="{% if type == 'login' %}{{ url_for('login') }}{% else %}{{ url_for('register') }}{% endif %}">
+            <div class="input-group">
+                <i class="input-icon">👤</i>
+                <input type="text" name="username" placeholder="Username" required autocomplete="off">
+            </div>
+            
+            <div class="input-group">
+                <i class="input-icon">🔒</i>
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+
+            <button type="submit" class="btn-primary auth-btn">
+                <span>{% if type == 'login' %}Sign In{% else %}Sign Up{% endif %}</span>
+                <i class="btn-icon">→</i>
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            {% if type == 'login' %}
+                <p>Don't have an account? <a href="{{ url_for('register') }}">Register here</a></p>
+            {% else %}
+                <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

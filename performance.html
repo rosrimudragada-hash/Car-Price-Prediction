@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}Performance Analysis - AutoPredict AI{% endblock %}
+
+{% block content %}
+<div class="performance-container">
+    <div class="glass-card performance-header">
+        <h2 class="animate-fade-in">Performance Analysis</h2>
+        <p class="subtitle animate-fade-in delay-1">In-depth evaluation of model classification performance (Price Categorization)</p>
+    </div>
+
+    {% for result in results %}
+    <div class="model-section animate-fade-in" style="animation-delay: {{ loop.index0 * 0.2 }}s">
+        <h3 class="model-name">{{ result.name }}</h3>
+        
+        <div class="performance-grid">
+            <!-- Metrics Table -->
+            <div class="glass-card metrics-card">
+                <h4>Classification Report</h4>
+                <div class="table-responsive">
+                    <table class="metrics-table">
+                        <thead>
+                            <tr>
+                                <th>Class</th>
+                                <th>Recall</th>
+                                <th>Precision</th>
+                                <th>F1-score</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for label, metrics in result.report.items() %}
+                                {% if label not in ['accuracy', 'macro avg', 'weighted avg'] %}
+                                <tr>
+                                    <td><strong>{{ label }}</strong></td>
+                                    <td>{{ "%.2f"|format(metrics.recall) }}</td>
+                                    <td>{{ "%.2f"|format(metrics.precision) }}</td>
+                                    <td>{{ "%.2f"|format(metrics['f1-score']) }}</td>
+                                </tr>
+                                {% endif %}
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Confusion Matrix Plot -->
+            <div class="glass-card plot-card">
+                <h4 class="cm-header">Confusion Matrix</h4>
+                <div class="plot-container">
+                    <img src="data:image/png;base64,{{ result.plot }}" alt="Confusion Matrix - {{ result.name }}" class="performance-plot">
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<style>
+    .performance-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+
+    .performance-header {
+        text-align: center;
+        margin-bottom: 3rem;
+        padding: 3rem;
+    }
+
+    .performance-header h2 {
+        font-size: 3rem;
+        background: linear-gradient(135deg, #fff 0%, #a5a5a5 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 0.5rem;
+    }
+
+    .model-section {
+        margin-bottom: 4rem;
+    }
+
+    .model-name {
+        color: #4ade80;
+        font-size: 1.8rem;
+        margin-bottom: 1.5rem;
+        padding-left: 1rem;
+        border-left: 4px solid #4ade80;
+    }
+
+    .performance-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+
+    .metrics-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+        color: #e2e8f0;
+    }
+
+    .metrics-table th, .metrics-table td {
+        padding: 1rem;
+        text-align: left;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .metrics-table th {
+        font-weight: 600;
+        color: #94a3b8;
+    }
+
+    .highlight-row {
+        background: rgba(74, 222, 128, 0.1);
+    }
+
+    .plot-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 1rem;
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 12px;
+    }
+
+    .performance-plot {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .metrics-card h4 {
+        margin-bottom: 1.5rem;
+        font-size: 1.2rem;
+        color: #4ade80;
+    }
+
+    .cm-header {
+        color: #ef4444 !important; /* Red like in the image */
+        margin-bottom: 1.5rem;
+        font-size: 1.2rem;
+    }
+    @media (max-width: 968px) {
+        .performance-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}

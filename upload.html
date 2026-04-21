@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Dataset - AutoPredict AI{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="glass-card predict-card" style="text-align: center;">
+        <div class="predict-header">
+            <h2>Train the AI</h2>
+            <p>Upload your own car dataset (CSV) to train the prediction model.</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('upload') }}" enctype="multipart/form-data" class="predict-form">
+            <div class="input-group" style="margin: 2rem 0; border: 2px dashed rgba(255,255,255,0.2); border-radius: 12px; padding: 2rem; background: rgba(15, 23, 42, 0.4); text-align: center; transition: all 0.3s ease;">
+                <label for="file-upload" style="cursor: pointer; display: block; width: 100%; height: 100%;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📁</div>
+                    <span style="font-size: 1.1rem; color: var(--text-main);">Click to select a CSV file</span>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">Recommended columns: name, year, selling_price, km_driven, fuel, transmission, owner, Engine (CC), max_power (in bph), Mileage</p>
+                </label>
+                <!-- Hide default input and use label as interactive area -->
+                <input type="file" id="file-upload" name="dataset" accept=".csv" required style="display: none;">
+            </div>
+
+                <div class="input-group" style="margin-top: 1.5rem; text-align: left;">
+                    <label style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 0.5rem; display: block;">Select Machine Learning Algorithm</label>
+                    <div class="select-wrapper">
+                        <select name="algorithm" required style="width: 100%; padding: 0.8rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; color: var(--text-main);">
+                            <option value="random_forest" selected>Random Forest Regressor (Recommended)</option>
+                            <option value="gradient_boosting">Gradient Boosting (High Precision)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" style="margin-top: 2rem; width: 100%; padding: 1rem; font-size: 1.1rem; border-radius: 12px;">
+                    <span>Upload & Train Model 🚀</span>
+                </button>
+        </form>
+        
+        <div id="file-name-display" style="margin-top: 1rem; color: var(--success); font-weight: 500; font-size: 0.9rem; display: none;"></div>
+    </div>
+</div>
+
+<script>
+    // Simple script to show the selected file name
+    document.getElementById('file-upload').addEventListener('change', function(e) {
+        const fileDisplay = document.getElementById('file-name-display');
+        if (this.files && this.files.length > 0) {
+            fileDisplay.textContent = 'Selected file: ' + this.files[0].name;
+            fileDisplay.style.display = 'block';
+            
+            // Add a visual glow to the dropzone
+            this.parentElement.style.borderColor = 'var(--primary)';
+            this.parentElement.style.background = 'rgba(139, 92, 246, 0.1)';
+        } else {
+            fileDisplay.style.display = 'none';
+        }
+    });
+</script>
+{% endblock %}
